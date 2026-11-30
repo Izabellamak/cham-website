@@ -4,7 +4,18 @@
   "account_id": "b8f465f69300db983e05cb5e34928463",
   "compatibility_date": "2026-11-30",
   "assets": {
-    "directory": "./public"
+    "directory": "./public",
+    "binding": "ASSETS"
   },
-  "workers_dev": false
+  "workers_dev": false,
+  "main": "worker.js",
+  "send_email": [
+    {
+      "name": "EMAIL",
+      "destination_address": "izabellamakukha@gmail.com",
+      "allowed_sender_addresses": [
+        "contact@cham.au"
+      ]
+    }
+  ]
 }
