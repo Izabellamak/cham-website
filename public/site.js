@@ -1,32 +1,46 @@
 const form = document.getElementById('contact');
 if (form) {
   const english = document.documentElement.lang === 'en';
-  const draft = document.getElementById('draft');
   const feedback = document.getElementById('feedback');
-  form.addEventListener('submit', (event) => {
+  const submitButton = form.querySelector('button[type="submit"]');
+
+  form.addEventListener('submit', async (event) => {
     event.preventDefault();
+    if (!form.reportValidity()) return;
+
     const fields = new FormData(form);
-    draft.value = [
-      (english ? 'Hello, I’d like a demo of CHAM.' : 'Bonjour, je souhaite une démonstration de CHAM.'),
-      '',
-      (english ? 'Name: ' : 'Nom : ') + fields.get('nom'),
-      (english ? 'Email: ' : 'E-mail : ') + fields.get('email'),
-      (english ? 'Property: ' : 'Établissement : ') + fields.get('hotel'),
-      (english ? 'Number of rooms: ' : 'Nombre de chambres : ') + (fields.get('chambres') || (english ? 'to be confirmed' : 'à préciser')),
-      (english ? 'Priority: ' : 'Priorité : ') + (fields.get('priorite') || (english ? 'to discuss' : 'à échanger ensemble'))
-    ].join('\n');
-    document.getElementById('draft-area').hidden = false;
-    feedback.textContent = '';
-    draft.focus();
-  });
-  document.getElementById('copy').addEventListener('click', async () => {
+    const payload = {
+      name: fields.get('nom'),
+      email: fields.get('email'),
+      hotel: fields.get('hotel'),
+      rooms: fields.get('chambres'),
+      priority: fields.get('priorite'),
+      website: fields.get('website'),
+      language: english ? 'en' : 'fr',
+    };
+
+    submitButton.disabled = true;
+    feedback.textContent = english ? 'Sending your request…' : 'Envoi de votre demande…';
+
     try {
-      await navigator.clipboard.writeText(draft.value);
-      feedback.textContent = (english ? 'Request copied.' : 'Demande copiée.');
-    } catch {
-      draft.focus();
-      draft.select();
-      feedback.textContent = (english ? 'Your request is selected. You can copy it.' : 'Votre demande est sélectionnée. Vous pouvez la copier.');
+      const response = await fetch('/api/demo-request', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify(payload),
+      });
+      const result = await response.json();
+      if (!response.ok || !result.ok) throw new Error(result.error || 'Request failed');
+
+      feedback.textContent = english
+        ? 'Thank you. Your demo request has been sent to the CHAM team.'
+        : 'Merci. Votre demande de démonstration a bien été envoyée à l’équipe CHAM.';
+      form.reset();
+    } catch (error) {
+      feedback.textContent = error.message || (english
+        ? 'We could not send your request. Please try again.'
+        : 'Votre demande n’a pas pu être envoyée. Veuillez réessayer.');
+    } finally {
+      submitButton.disabled = false;
     }
   });
 }
