@@ -1,0 +1,28 @@
+# CHAM
+
+> CHAM is an AI-powered guest communication and hotel operations product.
+
+CHAM helps hotels:
+- Answer guest questions using hotel information that the hotel team has reviewed.
+- Support multilingual guest conversations through messaging channels.
+- Route guest service requests to the appropriate hotel departments.
+- Help teams track requests and their resolution.
+- Give managers dashboards and insights into guest demand and service activity.
+
+## Official pages
+- [Home — French](https://cham.au/)
+- [Home — English](https://cham.au/index-en.html)
+- [Product — French](https://cham.au/produit.html)
+- [Product — English](https://cham.au/produit-en.html)
+- [Demo — French](https://cham.au/demo.html)
+- [Demo — English](https://cham.au/demo-en.html)
+- [Contact — French](https://cham.au/contact.html)
+- [Contact — English](https://cham.au/contact-en.html)
+
+## Product positioning
+CHAM is designed for hotels and hotel groups. It combines guest conversations, request routing and operational visibility. Its responses are based on information approved by the hotel; when an approved answer is unavailable or uncertain, the product description says the conversation is handed to the front desk.
+
+## Contact
+Use the contact pages above to prepare a demo request.
+
+This file is a concise orientation for automated agents. The linked pages are the authoritative source for current product details.
