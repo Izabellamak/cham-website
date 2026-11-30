@@ -66,14 +66,17 @@ export default {
         "</table>";
 
       try {
-        await env.EMAIL.send({
+        const message = {
           from: SENDER,
-          to: RECIPIENT,
           replyTo: email,
           subject: labels.title + " — " + hotel,
           text: textBody,
           html: htmlBody,
-        });
+        };
+        await Promise.all([
+          env.EMAIL.send({ ...message, to: RECIPIENT }),
+          env.EMAIL_DIANE.send({ ...message, to: "dianeprimato@gmail.com" }),
+        ]);
         return json({ ok: true });
       } catch (error) {
         console.error("Demo request email failed:", error?.name || "EmailError");
