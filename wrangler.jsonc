@@ -16,6 +16,13 @@
       "allowed_sender_addresses": [
         "contact@cham.au"
       ]
+    },
+    {
+      "name": "EMAIL_DIANE",
+      "destination_address": "dianeprimato@gmail.com",
+      "allowed_sender_addresses": [
+        "contact@cham.au"
+      ]
     }
   ]
 }
