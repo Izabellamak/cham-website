@@ -10,14 +10,15 @@ CHAM helps hotels:
 - Give managers dashboards and insights into guest demand and service activity.
 
 ## Official pages
-- [Home — French](https://cham.au/)
-- [Home — English](https://cham.au/index-en.html)
-- [Product — French](https://cham.au/produit.html)
-- [Product — English](https://cham.au/produit-en.html)
-- [Demo — French](https://cham.au/demo.html)
-- [Demo — English](https://cham.au/demo-en.html)
-- [Contact — French](https://cham.au/contact.html)
-- [Contact — English](https://cham.au/contact-en.html)
+- [Home — English](https://cham.au/)
+- [Home — French](https://cham.au/fr/)
+- [Home — English](https://cham.au/)
+- [Product — French](https://cham.au/fr/produit/)
+- [Product — English](https://cham.au/product/)
+- [Demo — French](https://cham.au/fr/demo/)
+- [Demo — English](https://cham.au/demo/)
+- [Contact — French](https://cham.au/fr/contact/)
+- [Contact — English](https://cham.au/contact/)
 
 ## Product positioning
 CHAM is designed for hotels and hotel groups. It combines guest conversations, request routing and operational visibility. Its responses are based on information approved by the hotel; when an approved answer is unavailable or uncertain, the product description says the conversation is handed to the front desk.
