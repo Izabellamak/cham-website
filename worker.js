@@ -21,6 +21,15 @@ function escapeHtml(value) {
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
+    // Keep the English homepage on a clean, language-specific URL.
+    if (url.pathname === "/index-en.html") {
+      url.pathname = "/en/";
+      return Response.redirect(url.toString(), 301);
+    }
+    if (url.pathname === "/en" || url.pathname === "/en/") {
+      url.pathname = "/index-en.html";
+      return env.ASSETS.fetch(new Request(url, request));
+    }
     if (url.pathname === "/api/demo-request") {
       if (request.method !== "POST") return json({ error: "Method not allowed." }, 405);
       const contentType = request.headers.get("content-type") || "";
