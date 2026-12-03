@@ -21,13 +21,21 @@ function escapeHtml(value) {
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
-    // Keep the English homepage on a clean, language-specific URL (/en/).
-    if (url.pathname === "/index-en.html") {
-      url.pathname = "/en/";
+    // English is the primary language at the root URL; French lives at /fr/.
+    if (url.pathname === "/index-en.html" || url.pathname === "/en" || url.pathname === "/en/") {
+      url.pathname = "/";
       return Response.redirect(url.toString(), 301);
     }
-    if (url.pathname === "/en" || url.pathname === "/en/") {
+    if (url.pathname === "/index.html") {
+      url.pathname = "/fr/";
+      return Response.redirect(url.toString(), 301);
+    }
+    if (url.pathname === "/") {
       url.pathname = "/index-en.html";
+      return env.ASSETS.fetch(new Request(url, request));
+    }
+    if (url.pathname === "/fr" || url.pathname === "/fr/") {
+      url.pathname = "/index.html";
       return env.ASSETS.fetch(new Request(url, request));
     }
     if (url.pathname === "/api/demo-request") {
