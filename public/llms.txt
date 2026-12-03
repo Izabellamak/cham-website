@@ -12,7 +12,6 @@ CHAM helps hotels:
 ## Official pages
 - [Home — English](https://cham.au/)
 - [Home — French](https://cham.au/fr/)
-- [Home — English](https://cham.au/)
 - [Product — French](https://cham.au/fr/produit/)
 - [Product — English](https://cham.au/product/)
 - [Demo — French](https://cham.au/fr/demo/)
