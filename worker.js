@@ -21,7 +21,7 @@ function escapeHtml(value) {
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
-    // Keep the English homepage on a clean, language-specific URL.
+    // Keep the English homepage on a clean, language-specific URL (/en/).
     if (url.pathname === "/index-en.html") {
       url.pathname = "/en/";
       return Response.redirect(url.toString(), 301);
