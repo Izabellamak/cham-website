@@ -21,21 +21,40 @@ function escapeHtml(value) {
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
-    // English is the primary language at the root URL; French lives at /fr/.
-    if (url.pathname === "/index-en.html" || url.pathname === "/en" || url.pathname === "/en/") {
-      url.pathname = "/";
+    // Clean public URLs: English at the root, French under /fr/.
+    const legacyRedirects = {
+      "/index-en.html": "/", "/en": "/", "/en/": "/", "/index.html": "/fr/",
+      "/produit-en.html": "/product/", "/produit.html": "/fr/produit/",
+      "/demo-en.html": "/demo/", "/demo.html": "/fr/demo/",
+      "/contact-en.html": "/contact/", "/contact.html": "/fr/contact/",
+    };
+    if (legacyRedirects[url.pathname]) {
+      url.pathname = legacyRedirects[url.pathname];
       return Response.redirect(url.toString(), 301);
     }
-    if (url.pathname === "/index.html") {
-      url.pathname = "/fr/";
+
+    // Normalize clean page URLs to a trailing slash.
+    const slashless = {
+      "/product": "/product/", "/demo": "/demo/", "/contact": "/contact/",
+      "/fr/produit": "/fr/produit/", "/fr/demo": "/fr/demo/", "/fr/contact": "/fr/contact/",
+      "/fr": "/fr/",
+    };
+    if (slashless[url.pathname]) {
+      url.pathname = slashless[url.pathname];
       return Response.redirect(url.toString(), 301);
     }
-    if (url.pathname === "/") {
-      url.pathname = "/index-en.html";
-      return env.ASSETS.fetch(new Request(url, request));
-    }
-    if (url.pathname === "/fr" || url.pathname === "/fr/") {
-      url.pathname = "/index.html";
+
+    // Serve the existing HTML files behind the clean public URLs.
+    const pageFiles = {
+      "/": "/index-en.html", "/fr/": "/index.html",
+      "/product/": "/produit-en.html", "/fr/produit/": "/produit.html",
+      "/demo/": "/demo-en.html", "/fr/demo/": "/demo.html",
+      "/contact/": "/contact-en.html", "/fr/contact/": "/contact.html",
+    };
+    if (url.pathname === "/api/demo-request") {
+      // API requests are handled below without page rewriting.
+    } else if (pageFiles[url.pathname]) {
+      url.pathname = pageFiles[url.pathname];
       return env.ASSETS.fetch(new Request(url, request));
     }
     if (url.pathname === "/api/demo-request") {
