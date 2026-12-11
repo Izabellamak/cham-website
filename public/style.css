@@ -118,3 +118,32 @@ p.review-addition { color: #b42318; }
 
 /* Keep the approved two-column hero on desktop and landscape tablets. */
 @media (min-width:900px) and (max-width:1100px){.home-hero{grid-template-columns:minmax(0,.94fr) minmax(0,1.06fr);gap:clamp(24px,3.5vw,52px)}.home-hero h1{max-width:15ch}.hero-demo{width:100%;margin-inline:0}}
+
+
+/* Keep management copy and both chart groups in a single desktop row. */
+@media (min-width:900px){
+  .home-insights{grid-template-columns:minmax(0,.84fr) minmax(0,1.05fr) minmax(0,1.52fr);gap:12px;padding:20px;align-items:stretch}
+  .insights-copy{grid-column:auto;max-width:none;align-self:center;padding:4px 5px 4px 0}
+  .insights-copy h2{font-size:clamp(1.55rem,2.4vw,2.35rem)}
+  .insight-category{justify-content:flex-start;gap:12px}
+  .insight-donut-layout{flex:1;align-items:center}
+  .insight-donut{width:43%;max-width:138px}
+  .insights-right{grid-template-rows:1fr auto}
+}
+@media (min-width:900px) and (max-width:1100px){
+  .home-insights{padding:14px;gap:9px;grid-template-columns:minmax(0,.78fr) minmax(0,1.05fr) minmax(0,1.57fr)}
+  .insight-panel{padding:10px}
+  .insights-copy p{font-size:.83rem}
+  .insight-donut-layout{gap:7px}
+  .insight-donut{width:38%}
+  .insight-donut-center strong{font-size:1rem}
+  .insight-legend{font-size:.66rem;gap:8px}
+  .insight-legend>div{gap:4px;grid-template-columns:7px minmax(0,1fr) auto}
+  .insight-legend i{width:7px;height:7px}
+  .insight-heat{font-size:.60rem;border-spacing:2px}
+  .insight-heat th:first-child{width:26%}
+  .insight-kpis{gap:5px}
+  .insight-kpi{padding:7px}
+  .insight-kpi strong{font-size:1rem}
+  .insight-kpi svg{width:14px;height:14px}
+}
