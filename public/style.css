@@ -115,3 +115,6 @@ p.review-addition { color: #b42318; }
 @media(max-width:1100px){.home-insights{grid-template-columns:minmax(0,.9fr) minmax(0,1.2fr);margin-top:40px;padding:20px}.insights-copy{grid-column:1/-1;max-width:650px}.insight-donut{max-width:140px}.insight-kpi strong{font-size:1.15rem}}
 @media(max-width:740px){.home-insights{grid-template-columns:1fr;margin-top:34px;padding:15px;gap:12px}.insights-copy{grid-column:auto;padding:5px}.insight-panel{padding:13px}.insight-category{gap:16px}.insight-donut-layout{max-width:450px;gap:20px}.insight-donut{width:40%}.insight-legend{font-size:.78rem}.insight-kpi{padding:9px}.insight-kpi strong{font-size:1rem}.insight-kpi svg{width:15px;height:15px}}
 @media(max-width:360px){.insight-kpis{grid-template-columns:1fr}.insight-heat{font-size:.58rem;border-spacing:2px}.insight-donut-layout{gap:10px}.insight-legend{font-size:.68rem}}
+
+/* Keep the approved two-column hero on desktop and landscape tablets. */
+@media (min-width:900px) and (max-width:1100px){.home-hero{grid-template-columns:minmax(0,.94fr) minmax(0,1.06fr);gap:clamp(24px,3.5vw,52px)}.home-hero h1{max-width:15ch}.hero-demo{width:100%;margin-inline:0}}
