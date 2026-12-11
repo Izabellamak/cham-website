@@ -177,3 +177,9 @@ p.review-addition { color: #b42318; }
 .home-insights .insight-kpi svg{width:18px;height:18px}
 @media(max-width:740px){.home-insights{grid-template-columns:1fr;padding:15px;gap:12px}.home-insights .insights-copy{grid-column:auto}.home-insights .insight-panel{padding:13px}.home-insights .insight-legend{font-size:.78rem;gap:9px}.home-insights .insight-donut-layout{gap:14px}.home-insights .insight-heat{font-size:.62rem;border-spacing:3px}.home-insights .insight-kpi{padding:9px}.home-insights .insight-kpi strong{font-size:1rem}.home-insights .insight-kpi svg{width:15px;height:15px}}
 @media(max-width:360px){.home-insights .insight-heat{font-size:.55rem;border-spacing:2px}.home-insights .insight-legend{font-size:.7rem}}
+
+/* Align all six time ranges over equal-width heatmap columns. */
+.home-insights .insight-heat{table-layout:fixed;text-align:center}
+.home-insights .insight-heat thead .insight-time{padding:2px 0 6px;text-align:center;vertical-align:bottom;line-height:1.2;font-variant-numeric:tabular-nums;font-weight:650}
+.home-insights .insight-time span{display:block;white-space:nowrap}
+.home-insights .insight-heat tbody th{text-align:left;vertical-align:middle}
