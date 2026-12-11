@@ -147,3 +147,9 @@ p.review-addition { color: #b42318; }
   .insight-kpi strong{font-size:1rem}
   .insight-kpi svg{width:14px;height:14px}
 }
+
+/* Simplified analytics: category names only, color-only heatmap. */
+.insight-legend>div{grid-template-columns:9px minmax(0,1fr)}
+.insight-heat td{height:28px}
+.insight-heat td:empty{color:transparent}
+@media (min-width:900px) and (max-width:1100px){.insight-legend>div{grid-template-columns:7px minmax(0,1fr)}}
