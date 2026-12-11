@@ -213,3 +213,7 @@ p.review-addition { color: #b42318; }
 .home-cta .home-cta-button:hover{background:#edf3ff}
 .home-cta .home-cta-button:focus-visible{outline-color:#fff}
 @media(max-width:740px){.home-cta{margin-top:24px;padding:28px 18px 30px;border-radius:16px}.home-cta p{font-size:.94rem;margin-bottom:18px}}
+
+/* Discreet homepage footer compliance label. */
+.footer-compliance{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;font-size:.875rem;font-weight:650;color:var(--muted)}
+.footer-compliance svg{width:16px;height:16px;color:var(--accent);flex:none}
