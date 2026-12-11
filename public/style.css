@@ -18,3 +18,39 @@
 
 /* Highlight the new copy for review. */
 p.review-addition { color: #b42318; }
+
+/* Homepage product demonstration — scoped to avoid changing other pages. */
+.home-hero{display:grid;grid-template-columns:minmax(0, .94fr) minmax(0, 1.06fr);gap:clamp(28px,4vw,60px);align-items:center;padding-block:76px 88px;min-height:740px}
+.home-hero h1{font-size:clamp(2.8rem,4.35vw,4.45rem);max-width:15ch}
+.home-hero+.section{margin-top:24px}
+.home-hero+.section .cards{margin-top:28px}
+.hero-demo{position:relative;min-width:0;display:flex;align-items:center;isolation:isolate;padding:4px 0 22px}
+.hero-device{position:relative;width:56%;max-width:318px;aspect-ratio:1/2.02;flex:none;border:9px solid #101215;border-radius:49px;box-shadow:0 20px 36px #14274432,0 0 0 1px #50545b;overflow:hidden;background:#eeeae2;display:flex;flex-direction:column;color:#18242c;font-size:clamp(12px,1vw,14px);line-height:1.42}
+.hero-device-status{height:48px;display:flex;align-items:center;justify-content:space-between;padding:0 19px;background:white;font-size:12px;font-weight:700;position:relative}
+.hero-device-island{position:absolute;left:50%;transform:translateX(-50%);top:9px;width:86px;height:24px;border-radius:30px;background:#08090b}
+.hero-device-header{display:flex;align-items:center;gap:8px;padding:12px 10px 14px;background:white;border-bottom:1px solid #ddd}
+.hero-device-back{color:#1680ee;font-size:26px;line-height:1}
+.hero-device-avatar{display:grid;place-items:center;flex:none;width:34px;height:34px;border-radius:50%;background:#e8eefb;color:var(--red);font-size:24px}
+.hero-device-name{font-weight:760;line-height:1.25;flex:1}
+.hero-device-name small{font-weight:400;font-size:10px;color:#637281;line-height:1.4}
+.hero-device-call{color:#1680ee;font-size:19px}
+.hero-device-chat{flex:1;min-height:0;display:flex;flex-direction:column;gap:12px;padding:14px 10px;background:radial-gradient(circle,#c9c1b433 1px,transparent 1px) 0 0/14px 14px,#eeeae2}
+.hero-message{align-self:flex-start;border-radius:11px 11px 11px 3px;padding:9px 10px;background:white;max-width:91%;box-shadow:0 1px 2px #14274412;color:#18242c;line-height:1.42}
+.hero-message.guest{align-self:flex-end;background:#dcf7d8;border-radius:11px 11px 3px 11px}
+.hero-message strong{color:#167b65;font-size:.85em}
+.hero-message time{display:block;text-align:right;font-size:10px;color:#6b7981;margin-top:3px}
+.hero-device-compose{display:flex;align-items:center;gap:7px;padding:9px 9px 17px;background:#eeeae2}
+.hero-compose-field{flex:1;border-radius:24px;background:white;padding:9px 11px;color:#74818b;font-size:12px;min-width:0}
+.hero-compose-mic{width:34px;height:34px;display:grid;place-items:center;border-radius:50%;background:#009e85;color:white;flex:none}
+.hero-task{position:absolute;z-index:2;right:0;top:50%;transform:translateY(-50%);width:48%;min-width:0;background:#fff;border:1px solid #dfe5ec;border-radius:17px;padding:17px;box-shadow:0 22px 40px #14274429;color:var(--text);font-size:clamp(12px,1vw,15px)}
+.hero-task-label{display:flex;align-items:center;gap:7px;color:#24734f;font-size:10px;font-weight:800;letter-spacing:.045em;text-transform:uppercase;margin-bottom:15px}
+.hero-task-label::before{content:"";height:8px;width:8px;flex:none;border-radius:50%;background:#49a66f}
+.hero-task-room{font-weight:800;font-size:clamp(16px,1.45vw,22px);line-height:1.2}
+.hero-task-request{display:flex;align-items:center;gap:10px;background:#f3f6fb;padding:12px 10px;border-radius:10px;margin-top:13px;font-weight:700;line-height:1.3}
+.hero-task-request svg{flex:none;width:30px;height:30px}
+.hero-task-request small{font-size:11px;font-weight:400;margin-top:3px}
+.hero-task-status{display:inline-block;background:#e6eeff;color:var(--accent);border-radius:20px;padding:4px 10px;margin-top:13px;font-size:11px;font-weight:750}
+.hero-demo-caption{position:absolute;bottom:0;left:0;right:0;text-align:center;color:var(--muted);font-size:10px}
+@media(min-width:1200px){.hero-device{width:318px}.hero-task{width:48%;right:0}}
+@media(max-width:980px){.home-hero{grid-template-columns:1fr;gap:36px;min-height:auto;padding-block:54px 60px}.home-hero h1{max-width:18ch}.hero-demo{width:min(100%,560px);margin-inline:auto}.hero-device{width:56%}.home-hero+.section{margin-top:14px}}
+@media(max-width:520px){.home-hero{padding-block:42px 45px;gap:32px}.home-hero h1{font-size:clamp(2.5rem,9vw,3.4rem)}.hero-demo{display:block;padding-bottom:24px}.hero-device{width:min(82%,280px);margin-inline:auto;border-width:7px;border-radius:43px;font-size:12px}.hero-task{position:relative;top:auto;right:auto;transform:none;width:min(92%,285px);margin:-28px auto 0;padding:14px}.hero-task-room{font-size:20px}.hero-device-status{height:42px}.hero-device-island{width:76px;height:22px}.hero-device-chat{gap:9px;padding:11px 9px}}
