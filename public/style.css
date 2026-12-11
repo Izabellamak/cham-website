@@ -183,3 +183,20 @@ p.review-addition { color: #b42318; }
 .home-insights .insight-heat thead .insight-time{padding:2px 0 6px;text-align:center;vertical-align:bottom;line-height:1.2;font-variant-numeric:tabular-nums;font-weight:650}
 .home-insights .insight-time span{display:block;white-space:nowrap}
 .home-insights .insight-heat tbody th{text-align:left;vertical-align:middle}
+
+/* Refine analytics alignment and compact single-line time ranges. */
+.home-insights .insight-category>h3,.home-insights .insight-heat-head>h3{font-size:1rem;line-height:24px;min-height:24px;margin:0}
+.home-insights .insight-heat-head{align-items:flex-start;min-height:24px;margin:0 0 12px;gap:6px 10px}
+.home-insights .insight-peak{line-height:16px;padding:4px 8px;white-space:nowrap}
+.home-insights .insight-category{gap:12px}
+.home-insights .insight-donut-layout{justify-content:center;align-items:center;flex:1}
+.home-insights .insight-heat{table-layout:fixed;border-spacing:4px;text-align:center}
+.home-insights .insight-heat thead .insight-time{font-size:.64rem;line-height:1.15;white-space:nowrap;text-align:center;vertical-align:middle;padding:2px 0 7px;font-weight:600;letter-spacing:-.02em}
+.home-insights .insight-time span{display:inline;white-space:nowrap}
+.home-insights .insight-heat tbody th{font-weight:600;text-align:left;vertical-align:middle}
+.home-insights .insight-heat td{height:30px}
+.home-insights .insight-kpi{display:grid;grid-template-rows:auto minmax(2.6em,1fr) auto;align-content:start;gap:3px}
+.home-insights .insight-kpi small{display:flex;align-items:flex-start}
+@media(min-width:1050px){.home-insights .insight-kpi{grid-template-rows:auto minmax(1.3em,1fr) auto}}
+@media(max-width:740px){.home-insights .insight-heat{border-spacing:3px}.home-insights .insight-heat thead .insight-time{font-size:.57rem;letter-spacing:-.035em}.home-insights .insight-heat th:first-child{width:26%}.home-insights .insight-kpi{grid-template-rows:auto minmax(2.6em,1fr) auto}}
+@media(max-width:360px){.home-insights .insight-heat{border-spacing:2px}.home-insights .insight-heat thead .insight-time{font-size:.52rem}.home-insights .insight-kpi{grid-template-rows:auto auto auto}}
