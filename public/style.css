@@ -153,3 +153,27 @@ p.review-addition { color: #b42318; }
 .insight-heat td{height:28px}
 .insight-heat td:empty{color:transparent}
 @media (min-width:900px) and (max-width:1100px){.insight-legend>div{grid-template-columns:7px minmax(0,1fr)}}
+
+
+/* Management introduction above charts, with both chart groups side by side. */
+.home-insights{grid-template-columns:minmax(0,.9fr) minmax(0,1.2fr);gap:18px;padding:24px}
+.home-insights .insights-copy{grid-column:1/-1;max-width:none;padding:0 0 2px}
+.home-insights .insights-copy h2{font-size:clamp(1.7rem,2.7vw,2.5rem)}
+.home-insights .insights-copy p{font-size:1rem;max-width:78ch;margin-top:10px}
+.home-insights .insights-copy .insights-note{font-size:.72rem;margin-top:9px}
+.home-insights .insights-copy .eyebrow{margin-bottom:9px}
+.home-insights .insight-panel{padding:18px}
+.home-insights .insight-category{gap:18px}
+.home-insights .insight-donut-layout{gap:20px;max-width:none}
+.home-insights .insight-donut{width:44%;max-width:200px}
+.home-insights .insight-legend{font-size:.85rem;gap:12px}
+.home-insights .insight-legend>div{grid-template-columns:9px minmax(0,1fr);gap:8px}
+.home-insights .insight-heat{font-size:.73rem;border-spacing:4px}
+.home-insights .insight-heat th:first-child{width:27%}
+.home-insights .insight-heat td{height:30px}
+.home-insights .insight-kpis{gap:10px}
+.home-insights .insight-kpi{padding:12px}
+.home-insights .insight-kpi strong{font-size:clamp(1rem,1.6vw,1.35rem)}
+.home-insights .insight-kpi svg{width:18px;height:18px}
+@media(max-width:740px){.home-insights{grid-template-columns:1fr;padding:15px;gap:12px}.home-insights .insights-copy{grid-column:auto}.home-insights .insight-panel{padding:13px}.home-insights .insight-legend{font-size:.78rem;gap:9px}.home-insights .insight-donut-layout{gap:14px}.home-insights .insight-heat{font-size:.62rem;border-spacing:3px}.home-insights .insight-kpi{padding:9px}.home-insights .insight-kpi strong{font-size:1rem}.home-insights .insight-kpi svg{width:15px;height:15px}}
+@media(max-width:360px){.home-insights .insight-heat{font-size:.55rem;border-spacing:2px}.home-insights .insight-legend{font-size:.7rem}}
